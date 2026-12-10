@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Práctica 1 – Prácticas BMS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../practicas/practica2.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../practicas/practica1.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../practicas/practica1.html">Práctica 1</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Prácticas BMS</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prácticas BMS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Prácticas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practicas/practica1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Práctica 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practicas/practica2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practicas/practica3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 3-Clusterizacion y Enriquecimiento Funcional</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practicas/practica4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Práctica 4</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">Introducción</a></li>
+  <li><a href="#fundamento-teórico" id="toc-fundamento-teórico" class="nav-link" data-scroll-target="#fundamento-teórico">Fundamento teórico</a></li>
+  <li><a href="#materiales-y-métodos" id="toc-materiales-y-métodos" class="nav-link" data-scroll-target="#materiales-y-métodos">Materiales y métodos</a>
+  <ul class="collapse">
+  <li><a href="#hpo-del-término-fenotípico-a-los-genes" id="toc-hpo-del-término-fenotípico-a-los-genes" class="nav-link" data-scroll-target="#hpo-del-término-fenotípico-a-los-genes"><strong>HPO: del término fenotípico a los genes</strong></a></li>
+  <li><a href="#string-construcción-y-ampliación-de-la-red" id="toc-string-construcción-y-ampliación-de-la-red" class="nav-link" data-scroll-target="#string-construcción-y-ampliación-de-la-red"><strong>STRING: construcción y ampliación de la red</strong></a></li>
+  <li><a href="#cytoscape-web-visualización-de-la-red" id="toc-cytoscape-web-visualización-de-la-red" class="nav-link" data-scroll-target="#cytoscape-web-visualización-de-la-red"><strong>Cytoscape Web: visualización de la red</strong></a></li>
+  <li><a href="#david-enriquecimiento-funcional" id="toc-david-enriquecimiento-funcional" class="nav-link" data-scroll-target="#david-enriquecimiento-funcional"><strong>DAVID: enriquecimiento funcional</strong></a>
+  <ul class="collapse">
+  <li><a href="#interpretación-final" id="toc-interpretación-final" class="nav-link" data-scroll-target="#interpretación-final">Interpretación final</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../practicas/practica1.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../practicas/practica1.html">Práctica 1</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Práctica 1</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción" class="level1">
+<h1>Introducción</h1>
+<p>Del fenotipo a la red molecular: análisis funcional de genes asociados a la esclerosis lateral aminotrófica.</p>
+<p>Análisis bioinformático aplicado a la esclerosis lateral amiotrófica (ELA).</p>
+<p><strong>Human Phenotype Ontology (HPO, https://hpo.jax.org/)</strong> para explorar los principales fenotipos relacionados con la ELA y obtener una lista razonada de genes asociados.</p>
+<p><strong>STRING</strong> <strong>(https://string-db.org/)</strong> para estudiar las interacciones conocidas entre las proteínas codificadas por estos genes y analizaremos la red resultante en&nbsp;<strong>Cytoscape</strong>, prestando atención a su estructura y a la posición de los genes dentro de ella.</p>
+<p><strong>DAVID (https://davidbioinformatics.nih.gov/)</strong> para estudiar qué procesos biológicos, funciones moleculares o vías aparecen sobrerrepresentados entre los genes seleccionados.</p>
+</section>
+<section id="fundamento-teórico" class="level1">
+<h1>Fundamento teórico</h1>
+<p>Objetivo: integrar información fenotípica, genes, asociaciones entre proteínas y enriquecimineto funcional para dar una interpretación biológica razonada.</p>
+<p>ELA, enfermedad neurdegenerativa. Pesenta una estructura heterogénea con diferentes genes, que da a formas familiares, subtipos concretos o susceptiblidad.</p>
+<p><strong>HPO</strong></p>
+<p>Una enfermedad puede tener varios HPO asociados. También 1 HPO puede estar asociado con enfermedades diferentes.</p>
+<p><strong>STRING</strong></p>
+<p>Representa <u>asociaciones entre proteínas conocidas/ predichas.</u> Una arista refleja relación funcional/ física apoyada por diferentes evidencias, <u>no implica contacto molecular directo.</u></p>
+<p>Los canales de evidencia son:</p>
+<ul>
+<li><p>Datos directos o curados, experiementos/ base de datos.</p></li>
+<li><p>Patrones biológicos, coexpresión y contexto; vencidad/ fusión/ coocurrencia.</p></li>
+<li><p>Conocimiento publicado; textos, puede reflejar sesgos de investigación.</p></li>
+</ul>
+<p><u>Vecino STRING</u>; proteína incorporada po su asociación con una red entrada. Permite conectar red, NO NECESARIAMENTE TIENE QUE SER UN GEN DE LA ENFERMEDAD.</p>
+<p><u>Score</u>, STRING asigna a cada canal una puntuación probabilística y las integra en un score combinado. Un mayor score indica una <u>mayor confianza</u> en que exista una <u>asociación funcional.</u> NO ES UN INDICATIVO DE MÁS FUERZA, NI EXPRESIÓN, NI EFECTO DE UNA VARIANTE.</p>
+<p><strong>DAVID</strong></p>
+<p>Integra infromación/ compara cuántos genes de una categoría aparecen en la lista frente a lo esperado en un background.</p>
+<p><u>Go Biological Process,</u> procesos u objetivos biológicos en los que participan genes.</p>
+<p><u>Go Molecular Function</u>, actividad molecular relaiada por u producto génico.</p>
+<p><u>Go Celular componete</u>, localización / complejo celular asocidado.</p>
+<p>DAVID va a analizar si los genes aparecen asociadso a determinados procesos biológicos con una frecuencia superior a la que esperaráiamos por azar.</p>
+<p>Podemos utilizar una red expandida: genes originales de HPO + las 5 interaciones adicionales incorporadas por STRING.</p>
+<p>Los genes de la red expandida —genes iniciales y cinco interactores— se analizarán con DAVID. Se comprobarán los identificadores reconocidos, el organismo y el conjunto de referencia o <em>background</em>.</p>
+<p>Se examinarán procesos biológicos, funciones moleculares, componentes celulares y rutas, prestando atención a:</p>
+<ul>
+<li><p>Número de genes asociados a cada término.</p></li>
+<li><p><em>Fold Enrichment</em>.</p></li>
+<li><p><em>p</em>-valor nominal.</p></li>
+<li><p><em>p</em>-valor ajustado mediante corrección por comparaciones múltiples.</p></li>
+<li><p>Genes que sustentan cada resultado.</p></li>
+</ul>
+<p>Un término enriquecido aparece con mayor frecuencia de la esperada respecto al <em>background</em>, pero no demuestra que ese proceso sea la causa de la ELA. Además, los resultados están condicionados por la selección inicial de HPO y por los interactores incorporados por STRING.</p>
+<p>Enriquecimiento; comparación funciones en la red expandida con el conjunto de referencias.</p>
+</section>
+<section id="materiales-y-métodos" class="level1">
+<h1>Materiales y métodos</h1>
+<section id="hpo-del-término-fenotípico-a-los-genes" class="level2">
+<h2 class="anchored" data-anchor-id="hpo-del-término-fenotípico-a-los-genes"><strong>HPO: del término fenotípico a los genes</strong></h2>
+<p>Se buscará en <u>HPO el término <em>Amyotrophic lateral sclerosis</em></u> y se comprobará que el resultado seleccionado pertenece a la categoría <strong>Phenotypes</strong> y corresponde al identificador <u><strong>HP:0007354</strong></u>. Aunque su nombre coincide con el de la enfermedad, se trata de un término fenotípico dentro de la ontología.</p>
+<p>Una vez que hemos seleccionado el HP:0007354, le damos a “get_app Asociaciones de exportación” y descargamos “Genes”.</p>
+<p>Se exportarán sus asociaciones con genes y se abrirá el archivo con Excel o LibreOffice Calc. Abrimos hoja Excel en blanco, arrastrasmo desde descargas en la pantalla de Excel (pinchar en Sí).</p>
+<p>Para <u>preparar la entrada de STRING</u>, se copiará únicamente la columna que contiene los símbolos génicos, excluyendo identificadores (id) y cabeceras (name).</p>
+</section>
+<section id="string-construcción-y-ampliación-de-la-red" class="level2">
+<h2 class="anchored" data-anchor-id="string-construcción-y-ampliación-de-la-red"><strong>STRING: construcción y ampliación de la red</strong></h2>
+<p>Los genes se introducirán en <u>STRING, en el <strong>apartado de multiproteína</strong> ; seleccionando Homo sapiens*.</u></p>
+<p>Una vez que STRING reconoce las genes introducidos y los relaciona con sus proteínas, le damos a continuar.</p>
+<p>A continuación nos muestra una red de interacciones proteína-proteína, esto nos permite ver quién interactúa con quién.</p>
+<p>Cada nodo representará una proteína y cada arista una asociación funcional sustentada por evidencias experimentales, bases de datos, coexpresión, contexto genómico o minería de textos.</p>
+<p><img src="images/clipboard-3891227249.png" class="img-fluid"></p>
+<p><em>NOTA:</em></p>
+<p>Si clicamo en cada nodo, podemos cer información sobre él; acciones que podemos hacer sobre cada una, ver la estrcutura 3D de la proteína.</p>
+<p><img src="images/clipboard-1639240715.png" class="img-fluid" width="238"></p>
+<p>Al bajar en el apartado “Settings”/ “Ajustes”:</p>
+<p><img src="images/clipboard-3750945274.png" class="img-fluid"></p>
+<p>Podemos ver los diferentes canales de interacción usados por STRING. A más canales, más evidendcias, proporcionando un score de cada uno.</p>
+<p>El <strong>score</strong> expresala <u>confianza integrada de STRING en una asociación</u>, pero no mide su intensidad ni demuestra contacto físico o causalidad. Se observará qué genes quedan conectados tras ampliar la red y se descargará el archivo de interacciones en formato TSV.</p>
+<p>Debe existir un balance entre especificidad y selectividad, puedo generar falsos positivos, o puedo perder conexiones (si el score es muy alto).</p>
+<p>Se compararán dos redes:</p>
+<ul>
+<li><p>Red inicial: sin interactores adicionales.</p></li>
+<li><p>Red expandida: <strong>5 interactores de primera capa</strong>, ninguno de segunda capa y <em>score</em> mínimo de <strong>0,400</strong>.</p>
+<p>Estas 5 interacciones adicionales son proteína nuevas que STRING incorpora para ampliar la red.</p></li>
+</ul>
+<p>Para ello vamos a <u>“Configuración”/“Settingns”.</u></p>
+<p><img src="images/clipboard-3020357485.png" class="img-fluid"></p>
+<p>Buscamos el apartado de: “Puntación mínima requerida” y “Número máximo de interacciones a mostrar”, cambiamos los datos y le damos a actualizar.</p>
+<p><img src="images/clipboard-3533929804.png" class="img-fluid"></p>
+<p><img src="images/clipboard-2948383586.png" class="img-fluid"></p>
+<p>Hemos creado una red con mutaciones asociadas a ELA, que me permiten saber si existen otros genes asociados a estos y que también estén asociados a ELA.</p>
+<p>En el apartado de “Analysis” podemos ver el <strong>número de nodos</strong>, que no cambian si cambiamos el score; y el <strong>número de interacciones</strong> que puede variar en función del score. También podemos saber el <strong>grado</strong>; número de conexiones que tiene un elemento.</p>
+<p>El <strong>betweenes</strong>, es el camino más corto entre pares de nodos que pasa por un punto. Si ese punto coincide en diferentes rutas, tiene un betweenes alto.</p>
+<p>Descargamos las interacciones, buscamos “Exports” o “Download”, seleccionamos el formato TSV.</p>
+<p><img src="images/clipboard-138101137.png" class="img-fluid"></p>
+</section>
+<section id="cytoscape-web-visualización-de-la-red" class="level2">
+<h2 class="anchored" data-anchor-id="cytoscape-web-visualización-de-la-red"><strong>Cytoscape Web: visualización de la red</strong></h2>
+<p>Para visualizar la red vamos a Cytoscape Web, importamos el TVS.</p>
+<p>El TSV se importará en <a href="https://web.cytoscape.org/">Cytoscape Web</a>, utilizando las columnas <code>preferredName_A</code> y <code>preferredName_B</code> como origen y destino de las conexiones.</p>
+<p><img src="images/clipboard-514170816.png" class="img-fluid" width="338"></p>
+<p>Las <u>asociaciones de STRING</u> se interpretarán como <u>“relaciones no dirigidas”</u>, un geno no efecta a la expresión de otro.</p>
+<p>Se configurarán las etiquetas para mostrar los símbolos génicos, se aplicará el diseño <strong>Force-directed (gForce)</strong> y se ajustará la red a la ventana.</p>
+<p>Para <u>configurar las etiquetas de los nodos:</u></p>
+<ul>
+<li><p>Entramos en “Style” (panel lateral), seleccionamos “Nodos”/ “Nodes”.</p></li>
+<li><p>Buscamos la propiedad “Label” y seleccionamos la columan que contiene los nombres de las proteínas.</p></li>
+</ul>
+<p>Para aplicar el <u>diseño Force-directed (gForce).</u></p>
+<ul>
+<li>Buscamos Layout en la barra superior, y seleccionamos Force-directed. Esperamos que termine el cálculo.</li>
+</ul>
+<p><img src="images/clipboard-2209915156.png" class="img-fluid"></p>
+<p>Permire ver la esructura de la red, los distintos grupos de conexiones, conexiones aisladas, grupos aislados conectados con un grupo común, etc.</p>
+<p>Finalmente, se descargará una copia en formato <code>.cx2</code> y una imagen de la red. Los cambios de estilo o distribución solo afectan a la representación visual y no modifican las asociaciones.</p>
+<p><u>Descargar el archivo CX2:</u></p>
+<p>Abrimos el meú “File” o “Data”, buscamos la opción de exportación o descarga de la red, descargamos el fromato CX2 y guardamos en el ordenador.</p>
+<p><img src="images/clipboard-2033872525.png" class="img-fluid" width="184"></p>
+</section>
+<section id="david-enriquecimiento-funcional" class="level2">
+<h2 class="anchored" data-anchor-id="david-enriquecimiento-funcional"><strong>DAVID: enriquecimiento funcional</strong></h2>
+<p>Para ello, abrimos el archivo TSV descargado de STRING, identificamos las columnas perferredName_A y preferredName_B, extraemos datos y combinamos los nombre en una sola lista, <u>eliminando los duplicados.</u></p>
+<p>Los duplicados se eliminan porque una misma proteína puede aparecer en muchas interacciones, pero debe contabilizarse una sola vez como gen en el análisis de enriquecimiento.</p>
+<p>Accedemos a la página oficial <a href="https://davidbioinformatics.nih.gov/?utm_source=chatgpt.com" class="uri">https://davidbioinformatics.nih.gov/?utm_source=chatgpt.com</a>. Pulsamos Star Analysis, en la pestaña “Upload”; apartado “Paste a list” pegamos los símbolos génicos, uno por línea.</p>
+<p>Seleccionamos:</p>
+<ul>
+<li><p>“Select Identifier”—-OFFICIAL_GENE_SYMBOL.</p></li>
+<li><p>“Select species”—-Homo sapiens.</p></li>
+<li><p>“List Type”—Gene List.</p></li>
+</ul>
+<p>Pulsamos Submit List.</p>
+<section id="interpretación-final" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-final">Interpretación final</h3>
+<p>La actividad concluirá integrando el recorrido:</p>
+<p><strong>término fenotípico → genes asociados → red funcional → cinco interactores → funciones enriquecidas → hipótesis biológica</strong></p>
+<p>Se analizará qué cambió al ampliar la red, qué procesos aparecen enriquecidos, qué genes sustentan esos resultados y qué limitaciones impiden hablar de causalidad o de posibles dianas terapéuticas sin validación experimental.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Prácticas BMS">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Prácticas BMS</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../practicas/practica2.html" class="pagination-link" aria-label="Práctica 2">
+        <span class="nav-page-text">Práctica 2</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
