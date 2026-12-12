@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Práctica 4 – Prácticas BMS</title>
+<title>Práctica 4-Simulación numérica de la expresión génica – Prácticas BMS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -89,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../practicas/practica1.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../practicas/practica4.html">Práctica 4</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../practicas/practica1.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../practicas/practica4.html">Práctica 4-Simulación numérica de la expresión génica</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -147,7 +182,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../practicas/practica4.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Práctica 4</span></a>
+ <span class="menu-text">Práctica 4-Simulación numérica de la expresión génica</span></a>
   </div>
 </li>
       </ul>
@@ -163,19 +198,32 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">Introducción</a></li>
-  <li><a href="#fundamento-teórico" id="toc-fundamento-teórico" class="nav-link" data-scroll-target="#fundamento-teórico">Fundamento teórico</a></li>
-  <li><a href="#materiales-y-métodos" id="toc-materiales-y-métodos" class="nav-link" data-scroll-target="#materiales-y-métodos">Materiales y métodos</a></li>
-  <li><a href="#resultados-y-discusión" id="toc-resultados-y-discusión" class="nav-link" data-scroll-target="#resultados-y-discusión">Resultados y discusión</a></li>
-  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">Conclusiones</a></li>
+  <li><a href="#fundamento-teórico" id="toc-fundamento-teórico" class="nav-link" data-scroll-target="#fundamento-teórico">Fundamento teórico</a>
+  <ul class="collapse">
+  <li><a href="#simulación-de-una-cinñetica-química-simple." id="toc-simulación-de-una-cinñetica-química-simple." class="nav-link" data-scroll-target="#simulación-de-una-cinñetica-química-simple.">Simulación de una cinñetica química simple.</a>
+  <ul class="collapse">
+  <li><a href="#método-de-euler." id="toc-método-de-euler." class="nav-link" data-scroll-target="#método-de-euler.">Método de Euler.</a></li>
+  <li><a href="#represilador-repressilator." id="toc-represilador-repressilator." class="nav-link" data-scroll-target="#represilador-repressilator.">Represilador (Repressilator).</a></li>
+  <li><a href="#modelización-matemática-del-represilador." id="toc-modelización-matemática-del-represilador." class="nav-link" data-scroll-target="#modelización-matemática-del-represilador.">Modelización matemática del represilador.</a></li>
+  </ul></li>
+  <li><a href="#simulación-numérica-mdiante-el-método-de-euler." id="toc-simulación-numérica-mdiante-el-método-de-euler." class="nav-link" data-scroll-target="#simulación-numérica-mdiante-el-método-de-euler.">Simulación numérica mdiante el método de Euler.</a></li>
+  <li><a href="#interpretación-de-los-resultados." id="toc-interpretación-de-los-resultados." class="nav-link" data-scroll-target="#interpretación-de-los-resultados.">Interpretación de los resultados.</a></li>
+  <li><a href="#significado-biológico." id="toc-significado-biológico." class="nav-link" data-scroll-target="#significado-biológico.">Significado biológico.</a></li>
+  </ul></li>
+  <li><a href="#materiales-y-métodos" id="toc-materiales-y-métodos" class="nav-link" data-scroll-target="#materiales-y-métodos">Materiales y métodos</a>
+  <ul class="collapse">
+  <li><a href="#modelo-reacción-reversible" id="toc-modelo-reacción-reversible" class="nav-link" data-scroll-target="#modelo-reacción-reversible">Modelo reacción reversible</a></li>
+  <li><a href="#represilador." id="toc-represilador." class="nav-link" data-scroll-target="#represilador.">Represilador.</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../practicas/practica1.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../practicas/practica4.html">Práctica 4</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../practicas/practica1.html">Prácticas</a></li><li class="breadcrumb-item"><a href="../practicas/practica4.html">Práctica 4-Simulación numérica de la expresión génica</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Práctica 4</h1>
+<h1 class="title">Práctica 4-Simulación numérica de la expresión génica</h1>
 </div>
 
 
@@ -194,25 +242,625 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="introducción" class="level1">
 <h1>Introducción</h1>
-<p>Aquí irán los objetivos y la introducción de la práctica.</p>
+<p>Estudiamos cómo evoluciona un sistema biológico a lo largo del tiempo mediante modelos matemáticos y simulaciones numéricas en R.</p>
+<p>En biología molecular, los procesos celulares son dinámicos: las concentraciones de ARN y proteínas cambian continuamente como consecuencia de su síntesis, degradación e interacción con otras moléculas.</p>
+<p>Para estudiar estos procesos podemos construir un modelo matemático que represente las reacciones y las interacciones que tienen lugar en la célula. Posteriormente, mediante R, podemos simular cómo cambia la concentración de cada molécula a lo largo del tiempo.</p>
 </section>
 <section id="fundamento-teórico" class="level1">
 <h1>Fundamento teórico</h1>
-<p>Aquí añadiremos la teoría necesaria.</p>
+<p>Vamos a estudiar dos sistemas:</p>
+<ul>
+<li><p><u>Cinética química sencilla</u>, comprende cómo se modelan las reacciones y cómo se calculan los cambios de concetración.</p></li>
+<li><p><u>Represilados,</u> circuito de regulación génica capaz de generar oscilaciones en la expresión de sus genes.</p></li>
+</ul>
+<section id="simulación-de-una-cinñetica-química-simple." class="level2">
+<h2 class="anchored" data-anchor-id="simulación-de-una-cinñetica-química-simple.">Simulación de una cinñetica química simple.</h2>
+<p><u><strong>Planteamiento del sistema.</strong></u></p>
+<p>Primero se estudia una reacción química reversible entre dos moléculas, A y B: <strong>A ⇌ B</strong></p>
+<p>La molécula A se transforma en B mediante una reacción directa, mientras que B puede volver a transformarse en A mediante una reacción inversa.</p>
+<p>Cada reacción tiene asociada una constante de velocidad:</p>
+<ul>
+<li><p>k1: constante de velocidad de la reacción directa (A → B).</p></li>
+<li><p>k2: constante de velocidad de la reacción inversa (B → A).</p></li>
+</ul>
+<p>La velocidad de una reacción indica cuánto cambia la concentración de una sustancia por unidad de tiempo.</p>
+<p>En este caso, las velocidades de reacción dependen de la concentración de las moléculas que participan en ellas.</p>
+<p><strong>Cálculo de las velocidades de reacción.</strong></p>
+<p>La velocidad de la reacción directa depende de la concentración de A: <strong>vf = k1 · [A]</strong></p>
+<p>Donde:</p>
+<ul>
+<li><p>vf: velocidad de la reacción directa.</p></li>
+<li><p>k1: constante de velocidad directa.</p></li>
+<li><p>[A]: concentración de la molécula A.</p></li>
+</ul>
+<p>Por tanto, cuanto mayor sea la concentración de A, mayor será la velocidad de transformación de A en B, suponiendo constante k1.</p>
+<p>Por otro lado, la velocidad de la reacción inversa depende de la concentración de B: <strong>vr = k2 · [B]</strong></p>
+<p>Donde:</p>
+<ul>
+<li><p>vr: velocidad de la reacción inversa.</p></li>
+<li><p>k2: constante de velocidad inversa.</p></li>
+<li><p>[B]: concentración de la molécula B.</p></li>
+</ul>
+<p>Cuanto mayor sea la concentración de B, mayor será la velocidad de transformación de B en A.</p>
+<p><strong>Definición de las ecuaciones diferenciales.</strong></p>
+<p>Para conocer cómo evolucionan las concentraciones de A y B debemos considerar simultáneamente las dos reacciones.</p>
+<p>La concentración de A aumenta cuando B se transforma en A y disminuye cuando A se transforma en B.</p>
+<p>Por tanto: <strong>d[A]/dt = vr − vf</strong></p>
+<p>Sustituyendo las expresiones de las velocidades:</p>
+<p><strong>d[A]/dt = k2 · [B] − k1 · [A]</strong></p>
+<p>En cambio, la concentración de B aumenta mediante la reacción directa y disminuye mediante la reacción inversa:</p>
+<p><strong>d[B]/dt = vf − vr</strong></p>
+<p>Sustituyendo: <strong>d[B]/dt = k1 · [A] − k2 · [B]</strong></p>
+<p>Estas expresiones son ecuaciones diferenciales ordinarias (EDO), ya que describen cómo cambia una variable con respecto al tiempo.</p>
+<p>La finalidad de estas ecuaciones es conocer la evolución temporal de las concentraciones de A y B.</p>
+<section id="método-de-euler." class="level3">
+<h3 class="anchored" data-anchor-id="método-de-euler.">Método de Euler.</h3>
+<p>Permite aproximar numéricamente la evolución del sistema.</p>
+<p>Este método parte de un valor inicial y calcula pequeños incrementos sucesivos.</p>
+<p>La idea consiste en, partir de unas <u>concentraciones iniciales</u> de A y B; y calcular las <u>velocidades de reacción en ese instante</u>. De esta forma, se determina cuánto cambia cada concentración durante un intervalo de tiempo pequeño.</p>
+<p>Se actualizan las concentraciones, es decir, tomamos ahora como concetraciones iniciales las del intante calculado anteriormente y repetimos el procedimiento para los siguientes intervalos.</p>
+<p>Las ecuaciones de actualización son:</p>
+<p><strong>[A]t = [A]t-1 + (vr − vf) · Δt</strong></p>
+<p><strong>[B]t = [B]t-1 + (vf − vr) · Δt</strong></p>
+<p>Donde:</p>
+<ul>
+<li><p>[A]t y [B]t: concentraciones en el nuevo instante.</p></li>
+<li><p>[A]t-1 y [B]t-1: concentraciones en el instante anterior.</p></li>
+<li><p>vf y vr: velocidades de las reacciones.</p></li>
+<li><p>Δt: intervalo de tiempo utilizado en cada iteración.</p></li>
+</ul>
+<p>El parámetro Δt es especialmente importante. Cuanto menor sea el intervalo de tiempo, más pequeños serán los incrementos y, generalmente, más precisa será la aproximación numérica. Sin embargo, también serán necesarias más iteraciones para simular el mismo periodo.</p>
+<p>Este procedimiento permite representar la evolución de las concentraciones mediante una simulación computacional.</p>
+</section>
+<section id="represilador-repressilator." class="level3">
+<h3 class="anchored" data-anchor-id="represilador-repressilator.">Represilador (Repressilator).</h3>
+<p>Oscilador génico artificial formado por una red de <u>tres genes que se regulan negativamente entre sí.</u></p>
+<p>Fue uno de los primeros resultados prácticos importantes de la biología sintética y se publicó en 2000 por Elowitz y Leibler.</p>
+<p>Su funcionamiento se basa en una <u>regulación en cadena</u> que termina cerrándose sobre sí misma:</p>
+<ul>
+<li><p>El gen LacI produce una proteína represora que inhibe la expresión de tetR.</p></li>
+<li><p>El gen tetR produce una proteína represora que inhibe la expresión de cI.</p></li>
+<li><p>El gen cI produce una proteína represora que inhibe la expresión de LacI.</p></li>
+</ul>
+<p>La dinámica es que, cuando aumenta la expresión de LacI, se acumula su proteína represora. Esta inhibe la expresión de tetR, por lo que disminuye la producción de la proteína TetR.</p>
+<p>Al disminuir TetR, deja de reprimirse eficazmente el gen cI, que puede aumentar su expresión.</p>
+<p>A continuación, la proteína CI inhibe la expresión de LacI, haciendo que disminuya su concentración.</p>
+<p>Al disminuir LacI, se libera la represión sobre tetR, que vuelve a aumentar su expresión.</p>
+<p>Por tanto, la expresión de los tres genes va aumentando y disminuyendo de manera cíclica, generando oscilaciones en las concentraciones de sus ARN mensajeros y proteínas.</p>
+<p>Estas oscilaciones dependen de parámetros como las velocidades de síntesis y degradación, la intensidad de la represión y los tiempos necesarios para producir y eliminar las moléculas.</p>
+</section>
+<section id="modelización-matemática-del-represilador." class="level3">
+<h3 class="anchored" data-anchor-id="modelización-matemática-del-represilador.">Modelización matemática del represilador.</h3>
+<p>Para simular el represilador necesitamos seguir la evolución de seis variables:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ARN mensajeros</th>
+<th>Proteínas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mRNA1: ARN mensajero producido por el gen 1 (LacI).</td>
+<td>R1: proteína represora producida a partir de mRNA1.</td>
+</tr>
+<tr class="even">
+<td>mRNA2: ARN mensajero producido por el gen 2 (tetR).</td>
+<td>R2: proteína represora producida a partir de mRNA2.</td>
+</tr>
+<tr class="odd">
+<td>mRNA3: ARN mensajero producido por el gen 3 (cI).</td>
+<td>R3: proteína represora producida a partir de mRNA3.</td>
+</tr>
+</tbody>
+</table>
+<p>Las proteínas son las que regulan negativamente la expresión delos genes del circuito.</p>
+<p><strong>Ecuaciones de velocidad ARNm.</strong></p>
+<p>La velocidad de cambio de cada ARN mensajero depende de dos procesos:</p>
+<ul>
+<li><p><u>Sintesis o trasncripción.</u></p>
+<p>Presenta una expresión basal y una expresión regulada por el represor.</p>
+<p>Para el primer gen: <strong>vRNA1 = k1b(1) + k1(1) / (1 + ([R3]/K1)^n) − k2(1) · [mRNA1]</strong></p>
+<p>Velocidad neta de cambio del ARN mensajero 1.</p>
+<p>Analizamos sus componentes:</p>
+<ul>
+<li><p>k1b(1): expresión basal del gen 1, que representa la producción de ARN mensajero incluso cuando existe represión.</p></li>
+<li><p>k1(1): contribución máxima de la expresión regulada.</p></li>
+<li><p>[R3]: concentración de la proteína represora R3.</p></li>
+<li><p>K1: parámetro relacionado con la concentración de represor a la que se produce una inhibición importante.</p></li>
+<li><p>n: coeficiente de Hill, que determina la intensidad o cooperatividad de la respuesta represora.</p></li>
+<li><p>k2(1): constante de degradación del ARN mensajero.</p></li>
+<li><p>[mRNA1]: concentración del ARN mensajero 1.</p></li>
+</ul>
+<p>La expresión: <strong>1 / (1 + ([R3]/K1)^n)</strong> representa la función de represión.</p>
+<p>Cuando R3 aumenta, el denominador aumenta y el valor de esta fracción disminuye. Por tanto, disminuye la producción regulada del ARN mensajero 1.</p>
+<p>En cambio, cuando R3 disminuye, la represión es menor y aumenta la expresión del gen.</p></li>
+<li><p>Degradación.</p>
+<p>Aparece como un término negativo porque reduce la cantidad de ARN mensajero presente.</p>
+<p>El mismo razonamiento se aplica a los otros dos genes:</p>
+<p><strong>vRNA2 = k1b(2) + k1(2) / (1 + ([R1]/K2)^n) − k2(2) · [mRNA2]</strong></p>
+<p>En este caso, R1 reprime la expresión del gen 2.</p>
+<p><strong>vRNA3 = k1b(3) + k1(3) / (1 + ([R2]/K3)^n) − k2(3) · [mRNA3]</strong></p>
+<p>En este caso, R2 reprime la expresión del gen 3.</p>
+<p>De esta forma se representa matemáticamente el circuito de regulación negativa entre los tres genes.</p></li>
+</ul>
+<p><img src="images/clipboard-2505421848.png" class="img-fluid"></p>
+<p><strong>Ecuaciones de velocidad de las proteínas.</strong></p>
+<p>Una vez sintetizado el ARN mensajero, este puede utilizarse como molde para producir proteínas mediante la traducción.</p>
+<p>La concentración de cada proteína depende de su velocidad de síntesis y de su degradación.</p>
+<p>Para la proteína R1: <strong>vR1 = k3(1) · [mRNA1] − k4(1) · [R1]</strong></p>
+<p>Donde:</p>
+<ul>
+<li><p>k3(1): constante de síntesis de la proteína mediante traducción.</p></li>
+<li><p>[mRNA1]: concentración de ARN mensajero disponible.</p></li>
+<li><p>k4(1): constante de degradación de la proteína.</p></li>
+<li><p>[R1]: concentración de la proteína R1.</p></li>
+</ul>
+<p>Por tanto, cuanto <u>mayor sea la cantidad de ARN mensajero, mayor será la producción de proteína.</u> A su vez, cuanto <u>mayor sea la concentración de proteína, mayor será su degradación.</u></p>
+<p>Para las otras proteínas se utilizan las mismas relaciones:</p>
+<p><strong>vR2 = k3(2) · [mRNA2] − k4(2) · [R2]</strong></p>
+<p><strong>vR3 = k3(3) · [mRNA3] − k4(3) · [R3]</strong></p>
+<p>En conjunto, las seis ecuaciones describen la evolución temporal de los tres ARN mensajeros y las tres proteínas del represilador.</p>
+<p>Trasladadas a R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>vRNA1 <span class="ot">&lt;-</span> k1b_1 <span class="sc">+</span> k1_1<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span>(<span class="dv">1</span><span class="sc">+</span>(R3<span class="sc">/</span>K1)<span class="sc">^</span>n))<span class="sc">-</span>k2_1<span class="sc">*</span>mRNA1</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>vR1 <span class="ot">&lt;-</span> k3_1<span class="sc">*</span>mRNA1<span class="sc">-</span>k4_1<span class="sc">*</span>R1</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>vRNA2 <span class="ot">&lt;-</span> k1b_2 <span class="sc">+</span> k1_2<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span>(<span class="dv">1</span><span class="sc">+</span>(R1<span class="sc">/</span>K2)<span class="sc">^</span>n))<span class="sc">-</span>k2_2<span class="sc">*</span>mRNA2</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>vR2 <span class="ot">&lt;-</span> k3_2<span class="sc">*</span>mRNA2<span class="sc">-</span>k4_2<span class="sc">*</span>R2</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>vRNA3 <span class="ot">&lt;-</span> k1b_3 <span class="sc">+</span> k1_3<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span>(<span class="dv">1</span><span class="sc">+</span>(R2<span class="sc">/</span>K3)<span class="sc">^</span>n))<span class="sc">-</span>k2_3<span class="sc">*</span>mRNA3</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>vR3 <span class="ot">&lt;-</span> k3_3<span class="sc">*</span>mRNA3<span class="sc">-</span>k4_3<span class="sc">*</span>R3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Estas instrucciones calculan las velocidads de cambio de cada una de las 6 variables.</p>
+<p>R3 aparece en la ecuación de mRNA1 porque es su represor. De igual manera, R1 aparece en la ecuación de mRNA2 y R2 en la de mRNA3.</p>
+<p>Las variables <code>vRNA1</code>, <code>vRNA2</code> y <code>vRNA3</code> representan las velocidades de cambio de los ARN mensajeros, mientras que <code>vR1</code>, <code>vR2</code> y <code>vR3</code> representan las velocidades de cambio de las proteínas.</p>
+</section>
+</section>
+<section id="simulación-numérica-mdiante-el-método-de-euler." class="level2">
+<h2 class="anchored" data-anchor-id="simulación-numérica-mdiante-el-método-de-euler.">Simulación numérica mdiante el método de Euler.</h2>
+<p>Actualizamos las concentraciones para avanzar en el tiempo, el método de Euler permte obtener el siguiente valor de cada variable a partir del valor anterior y de su velocidad de cambio.</p>
+<p>La expresión general es: <strong>Variable nueva = Variable anterior + Velocidad · Δt</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mRNA1 <span class="ot">&lt;-</span> mRNA1 <span class="sc">+</span> vRNA1<span class="sc">*</span>dt</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>R1 <span class="ot">&lt;-</span> R1 <span class="sc">+</span> vR1<span class="sc">*</span>dt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>mRNA2 <span class="ot">&lt;-</span> mRNA2 <span class="sc">+</span> vRNA2<span class="sc">*</span>dt</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>R2 <span class="ot">&lt;-</span> R2 <span class="sc">+</span> vR2<span class="sc">*</span>dt</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>mRNA3 <span class="ot">&lt;-</span> mRNA3 <span class="sc">+</span> vRNA3<span class="sc">*</span>dt</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>R3 <span class="ot">&lt;-</span> R3 <span class="sc">+</span> vR3<span class="sc">*</span>dt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><u>mRNA1 &lt;- mRNA1 + vRNA1*dt,</u> con esto actualizamos la concentración de mRNA1; partimos de la concentración que existe en el instante anterior (mRNA1) y le sumamos el incremento calculado mediante la velocidad (vRNA1), multiplicada por el intervalo temporal (dt).</p>
+<p>Si la velocidad es positiva, las concentraciones aumentan, y si es negativa, las concentraciones disminuyen. Esto ocurre tanto con las proteínas, como con los mRNA.</p>
+</section>
+<section id="interpretación-de-los-resultados." class="level2">
+<h2 class="anchored" data-anchor-id="interpretación-de-los-resultados.">Interpretación de los resultados.</h2>
+<p>Observar cómo evoluciona el sistema de regulación génica a lo largo del tiempo.</p>
+<p>En un sistema como el represilador podemos estudiar:</p>
+<ul>
+<li><p>La <u>evolución temporal</u> de las <u>concentraciones</u> de los <u>tres ARN mensajeros y</u> de las <u>concentraciones de las tres proteínas.</u></p></li>
+<li><p>La aparición de oscilaciones en la expresión génica.</p></li>
+<li><p>La relación entre los distintos componentes del circuito.</p></li>
+</ul>
+<p>Las gráficas temporales permiten representar la concentración de cada molécula frente al tiempo.</p>
+<p>Si el sistema presenta oscilaciones, observaremos cómo las concentraciones aumentan y disminuyen de manera repetida.</p>
+<p>También podemos estudiar el espacio de fases, que representa la relación entre dos variables del sistema en lugar de representar cada una frente al tiempo.</p>
+<p>El espacio de fases resulta útil para estudiar el comportamiento dinámico del sistema y reconocer patrones asociados a las oscilaciones.</p>
+</section>
+<section id="significado-biológico." class="level2">
+<h2 class="anchored" data-anchor-id="significado-biológico.">Significado biológico.</h2>
+<p>El represilador demuestra que es posible construir circuitos genéticos artificiales capaces de generar comportamientos dinámicos controlados.</p>
+<p>En el experimento original de Elowitz y Leibler se utilizaron tres genes represores: LacI, tetR y cI. Además, se incorporó un gen reportero que codifica una proteína fluorescente, GFP, para poder observar experimentalmente la actividad del circuito.</p>
+<p>La fluorescencia permite seguir indirectamente el comportamiento del sistema a lo largo del tiempo.</p>
+<p>Los resultados mostraron que el represilador puede generar oscilaciones en la expresión génica. El periodo de estas oscilaciones puede incluso ser superior al ciclo de división celular, por lo que el estado del oscilador puede heredarse de una generación a otra.</p>
+<p>Este modelo constituye un ejemplo de cómo la biología sintética utiliza conocimientos de genética, biología molecular, matemáticas y programación para diseñar y estudiar sistemas biológicos artificiales.</p>
+</section>
 </section>
 <section id="materiales-y-métodos" class="level1">
 <h1>Materiales y métodos</h1>
-<p>Aquí describiremos el procedimiento experimental.</p>
+<section id="modelo-reacción-reversible" class="level2">
+<h2 class="anchored" data-anchor-id="modelo-reacción-reversible">Modelo reacción reversible</h2>
+<p>Antes que nada necesitamos cargar el paquete para graficar.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co">#paquete para graficar</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><u>ggplo2</u>, es un paquete que permite crear gráficos a partir de conjuntos de datos.</p>
+<p><strong>Definimos los parámetros para realizar la simulación y modelo.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dt <span class="ot">&lt;-</span> <span class="fl">0.01</span>                <span class="co"># Paso de tiempo (s)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>tf <span class="ot">&lt;-</span> <span class="dv">100</span>                 <span class="co"># Tiempo final (s)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>imax <span class="ot">&lt;-</span> <span class="fu">round</span>(tf <span class="sc">/</span> dt)    <span class="co"># Número total de iteraciones (10,000)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>k1 <span class="ot">&lt;-</span> <span class="fl">0.1</span>                 <span class="co"># Constante de velocidad A -&gt; B (1/s)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>k2 <span class="ot">&lt;-</span> <span class="fl">0.2</span>                 <span class="co"># Constante de velocidad B -&gt; A (1/s)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>En este bloque de código establecemos las condiciones matemáticas para la simulación.</p>
+<p><u>“imax &lt;- round(tf / dt)”</u>; calcula cuántos intervalos de tiempo necesitamos para llegar al tiempo final. imax=100/0,01=10000.</p>
+<p>*A menor dt, más pequeños serán los intervalos temporales y más interacciones tendremos que realizar</p>
+<p><strong>Iniciamos los vectores:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reservamos espacio en memoria todas las iteraciones contancod con la condicion inicial.</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>A_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(imax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>B_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(imax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>time_t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, tf, <span class="at">by =</span> dt) <span class="co"># Vector de tiempo exacto</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Condiciones iniciales (t = 0 s -&gt; Índice 1)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="co"># Concentración inicial de A (mM)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">0</span>   <span class="co"># Concentración inicial de B (mM)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>A_t[<span class="dv">1</span>] <span class="ot">&lt;-</span> A</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>B_t[<span class="dv">1</span>] <span class="ot">&lt;-</span> B</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Necesitamos crear los especios para guardar los resultados.</p>
+<p><u>“A_t &lt;- numeric(imax + 1)”</u></p>
+<p><u>“B_t &lt;- numeric(imax + 1)”</u></p>
+<p>“<u>numeric()</u>”, crea un vector numérico con “<u>imax+1</u>”. El total necesitamos 10001 posiciones para guardar las cncentraciones iniciales, tiempo 0. Las concentraciones de A/B en cada nstante se guardan en A_t// B_t.</p>
+<p>“<u>time_t &lt;- seq(0, tf, by = dt)</u>”; la función “<u>seq()</u>” genera una secuencia numérica que empiece en 0 y termine en 100 = tf y avance en intervalos de 0,01.</p>
+<p>Establecemos las condiciones iniciales, “<u>A &lt;- 100” // ”B &lt;- 0</u>”. Estas concentraciones se guardan en la posición [1] de cada uno de los vectores creados.</p>
+<p><strong>Realizamos el BUCLE NUMÉRICO (Método de Euler)</strong> (Método de iteracion numérica mas sencillo que hay).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>(imax <span class="sc">+</span> <span class="dv">1</span>)) {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Velocidades de reacción</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  v1 <span class="ot">&lt;-</span> k1 <span class="sc">*</span> A</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  v2 <span class="ot">&lt;-</span> k2 <span class="sc">*</span> B</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Método de Euler</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  A <span class="ot">&lt;-</span> A <span class="sc">+</span> (v2 <span class="sc">-</span> v1) <span class="sc">*</span> dt</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  B <span class="ot">&lt;-</span> B <span class="sc">+</span> (v1 <span class="sc">-</span> v2) <span class="sc">*</span> dt</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Guardar los valores en el vector</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  A_t[i] <span class="ot">&lt;-</span> A</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  B_t[i] <span class="ot">&lt;-</span> B</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>“<u>for (i in 2:(imax + 1)) {</u>” crea un bucle que empieza en la posición 2 (corresponde a la posición de tiempo 0.01) y termina en la 10001, realizando 10000 iteraciones.</p>
+<p>“<u>v1 &lt;- k1 * A” // ”v2 &lt;- k2 * B</u>”, permite calcular las velocidades de las dos reaccines utilizando las constantes cinéticas y concentraciones actuales. <strong>Se calculan dentro del bucle porque las concentraciones de A y B cambian en cada iteración, y con ello, cambian las velocidades.</strong></p>
+<p>“<u>A &lt;- A + (v2 - v1) * dt” // ”B &lt;- B + (v1 - v2) * dt</u>”, permite aplicar Euler a cada especie. Lo que hace es sumar a las concentraciones anteriores A//B, el cambio producido durante el intervalo de tiempo (v2-v1), para A y (v1-v2), para B.</p>
+<p>Todos estos resultados quedan guardado en la posición [i] de cada vector A_t //B_t.</p>
+<p><strong>Para graficar y mostrar los resultados.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>simulacion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">time =</span> time_t, <span class="at">A =</span> A_t, <span class="at">B =</span> B_t) <span class="co">#el dataframe nos guarda la estructura de datos para luego graficarla</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Evolución temporal</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(simulacion, <span class="fu">aes</span>(<span class="at">x =</span> time)) <span class="sc">+</span> </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> A, <span class="at">colour =</span> <span class="st">"A (mM)"</span>), <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> B, <span class="at">colour =</span> <span class="st">"B (mM)"</span>), <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo (s)"</span>, <span class="at">y =</span> <span class="st">"Concentración (mM)"</span>, <span class="at">title =</span> <span class="st">"Evolución temporal (A &lt;-&gt; B)"</span>) <span class="sc">+</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Espacio de fases</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(simulacion, <span class="fu">aes</span>(<span class="at">x =</span> A, <span class="at">y =</span> B)) <span class="sc">+</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_path</span>(<span class="at">color =</span> <span class="st">"darkblue"</span>) <span class="sc">+</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"A (mM)"</span>, <span class="at">y =</span> <span class="st">"B (mM)"</span>, <span class="at">title =</span> <span class="st">"Espacio de fases"</span>) <span class="sc">+</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Cálculo del estado estacionario</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>A_est <span class="ot">&lt;-</span> A_t[imax <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>B_est <span class="ot">&lt;-</span> B_t[imax <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>Keq <span class="ot">&lt;-</span> B_est <span class="sc">/</span> A_est</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"A final:"</span>, A_est, <span class="st">"</span><span class="sc">\n</span><span class="st">B final:"</span>, B_est, <span class="st">"</span><span class="sc">\n</span><span class="st">Keq calculada:"</span>, Keq, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>“<u><strong>simulacion &lt;- data.frame(time = time_t, A = A_t, B = B_t)</strong></u>”, data.frama() crea una tabla que reuna los vectores que hemos creado. Contiene 3 columnas; time, A, B; y cada columna se le asigna el vector con los datos con los que los tiene que rellenar.</p>
+<p><u>Representación de la evolución temporal.</u></p>
+<p>“<u><strong>ggplot(simulacion, aes(x = time)) + geom_line(aes(y = A, colour = ”A (mM)”), size = 1) + geom_line(aes(y = B, colour = ”B (mM)”), size = 1) + labs(x = ”Tiempo (s)”, y = ”Concentración (mM)”, title = ”Evolución temporal (A &lt;-&gt; B)”) + theme_minimal()</strong></u>”</p>
+<ul>
+<li><p>“<u>ggplot(simulacion, aes(x = time))</u>”, inicia el gráfico utilizando los datos de la <em>data frame simulacion</em>. “<u>aes()</u>”, establece las propiedades estéticas del gráfico, las variables que se representan en cada eje.</p></li>
+<li><p>“<u>geom_line(aes(y = A, colour = ”A (mM)”), size = 1)</u>”, “geom_line()” añade una línea al gráfico cuyas características son:</p>
+<ul>
+<li><p><code>y = A</code>: representa la concentración de A en el eje Y.</p></li>
+<li><p><code>colour = "A (mM)"</code>: asigna una categoría de color a esta línea.</p></li>
+<li><p><code>size = 1</code>: establece el grosor de la línea.</p></li>
+</ul></li>
+<li><p>“<u>geom_line(aes(y = B, colour = ”B (mM)”), size = 1)</u>”, añade una segunda línea al gráfico.</p></li>
+<li><p>“<u>labs(x = ”Tiempo (s)”, y = ”Concentración (mM)”, title = ”Evolución temporal (A &lt;-&gt; B)”)</u>”, permite añadir etiquetas a los ejes del gráfico y un título.</p></li>
+<li><p>“<u>theme_minimal()</u>”, aplica un formato visual sencillo, eliminando elementos decorativos innecesarios.</p></li>
+</ul>
+<p><u>Representar el espacio de fases.</u></p>
+<p>“<u><strong>ggplot(simulacion, aes(x = A, y = B)) + geom_path(color = ”darkblue”) + labs(x = ”A (mM)”, y = ”B (mM)”, title = ”Espacio de fases”) + theme_minimal()</strong></u>”</p>
+<p>Sigue una estructura similar al anterior bloque de código, pero utiliza en este caso el comando “<u>geom_path()</u>” que dibuja una trayectoria conectando los puntos en el orden en el que aparecen en los datos. Conecta las concentraciones de A y B siguiendo la evolución temporal de la simulación.</p>
+<p><u>Cálculo del estado estacionario.</u></p>
+<p>“<u><strong>A_est &lt;- A_t[imax + 1]</strong></u></p>
+<p><u><strong>B_est &lt;- B_t[imax + 1]</strong></u></p>
+<p><u><strong>Keq &lt;- B_est / A_est</strong></u>”</p>
+<p>“<u>A_est &lt;- A_t[imax + 1] // B_est &lt;- B_t[imax + 1]</u>”, extrae las concnetraciones finales y calcula el cociente de concentraciones con “<u>Keq &lt;- B_est / A_est</u>”.</p>
+<p><u>Resultados:</u></p>
+<p>“<u><strong>cat(”A final:”, A_est, ”</strong>**final:”, B_est, ”****calculada:”, Keq, ”****”)**</u>”</p>
+<p><code>cat()</code> permite mostrar texto y valores en la consola de R.</p>
+<ul>
+<li><p><code>"A final:"</code> muestra una etiqueta.</p></li>
+<li><p><code>A_est</code> muestra la concentración final de A.</p></li>
+<li><p><code>"\n"</code> introduce un salto de línea.</p></li>
+<li><p>Lo mismo se repite para B y el cociente calculado.</p></li>
+</ul>
+<p>Por tanto, al terminar el programa veremos las concentraciones finales y el valor de <code>Keq</code>.</p>
+<p><img src="images/clipboard-2993168573.png" class="img-fluid"></p>
+<p><img src="images/clipboard-1648021273.png" class="img-fluid" width="218"></p>
+<p><img src="images/clipboard-341319500.png" class="img-fluid" width="246"></p>
 </section>
-<section id="resultados-y-discusión" class="level1">
-<h1>Resultados y discusión</h1>
-<p>Aquí incluiremos los resultados, gráficos y su interpretación.</p>
-</section>
-<section id="conclusiones" class="level1">
-<h1>Conclusiones</h1>
-<p>Aquí recogeremos las conclusiones principales.</p>
+<section id="represilador." class="level2">
+<h2 class="anchored" data-anchor-id="represilador.">Represilador.</h2>
+<p><em>Repressilator from 9 gene expression Models Klipp edda book of Systems Biology pag 186.</em></p>
+<p>Las ecuaciones utilizadas son:</p>
+<p>d mRNA1/dt= k1b_1 + k1_1<em>(1/(1+(R3/K_1)^n))-k2_1</em>mRNA1</p>
+<p>d R1/dt =k3_1<em>mRNA_1-k4_1</em>R1</p>
+<p><strong>Parámetros para la simulación.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>dt <span class="ot">&lt;-</span> <span class="fl">0.01</span>                <span class="co"># Paso de integración (s)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>tf <span class="ot">&lt;-</span> <span class="dv">1000</span>                <span class="co"># Tiempo final (s)</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>imax <span class="ot">&lt;-</span> <span class="fu">round</span>(tf <span class="sc">/</span> dt)    <span class="co"># Número total de pasos (100,000)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Parámetros del modelo (Repressilator).</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Represor 1</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>k1b_1 <span class="ot">&lt;-</span> <span class="fl">0.02</span> <span class="co"># Expresión basal</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>k1_1  <span class="ot">&lt;-</span> <span class="dv">20</span>   <span class="co"># Tasa máxima de transcripción</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>k2_1  <span class="ot">&lt;-</span> <span class="dv">1</span>    <span class="co"># Tasa de degradación de mRNA</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>k3_1  <span class="ot">&lt;-</span> <span class="dv">1</span>    <span class="co"># Tasa de traducción</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>k4_1  <span class="ot">&lt;-</span> <span class="dv">1</span>    <span class="co"># Tasa de degradación de proteína</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>K1    <span class="ot">&lt;-</span> <span class="dv">1</span>    <span class="co"># Constante de represión</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Represor 2</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>k1b_2 <span class="ot">&lt;-</span> <span class="fl">0.02</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>k1_2  <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>k2_2  <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>k3_2  <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>k4_2  <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>K2    <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Represor 3</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>k1b_3 <span class="ot">&lt;-</span> <span class="fl">0.02</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>k1_3  <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>k2_3  <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>k3_3  <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>k4_3  <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>K3    <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Coeficiente de Hill (n = 2: Dimerización)</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cada parámetro interviene en una parte de la ecuación:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parámetro</th>
+<th>Función</th>
+<th>Parámetro</th>
+<th>Función</th>
+<th>Parámetro</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k1b_1</td>
+<td>Producción basal de ARNm 1.</td>
+<td>k1b_2</td>
+<td>Producción basal de ARNm 2.</td>
+<td>k1b_3</td>
+<td>Producción basal de ARNm 3.</td>
+</tr>
+<tr class="even">
+<td>k1_1</td>
+<td>Producción máxima regulada de ARNm 1.</td>
+<td>k1_2</td>
+<td>Producción máxima regulada de ARNm 2.</td>
+<td>k1_3</td>
+<td>Producción máxima regulada de ARNm 3.</td>
+</tr>
+<tr class="odd">
+<td>k2_1</td>
+<td>Degradación de ARNm 1.</td>
+<td>k2_2</td>
+<td>Degradación de ARNm 2.</td>
+<td>k2_3</td>
+<td>Degradación de ARNm 3.</td>
+</tr>
+<tr class="even">
+<td>k3_1</td>
+<td>Traducción del ARNm 1 para producir R1.</td>
+<td>k3_2</td>
+<td>Traducción del ARNm 2 para producir R2.</td>
+<td>k3_3</td>
+<td>Traducción del ARNm 3 para producir R3.</td>
+</tr>
+<tr class="odd">
+<td>k4_1</td>
+<td>Degradación de R1.</td>
+<td>k4_2</td>
+<td>Degradación de R2.</td>
+<td>k4_3</td>
+<td>Degradación de R3.</td>
+</tr>
+<tr class="even">
+<td>k1</td>
+<td>Constante de represión ejercida por R3 sobre el gen 1.</td>
+<td>k2</td>
+<td>Constante de represión ejercida por R3 sobre el gen 2.</td>
+<td>k3</td>
+<td>Constante de represión ejercida por R3 sobre el gen 3.</td>
+</tr>
+</tbody>
+</table>
+<p>El coeficiente de Hill “<u>n &lt;- 2</u>” determina cómo responde la expresión génica a la concentración del represor. En este caso asociado a la simerización, el modelo representa una represión cooperativa compatible con la unión de un dímero del represor al ADN.</p>
+<p><strong>Preasignación de memoria y tiempo.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reservamos espacio para 100,001 puntos (t=0 hasta t=1000)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>mRNA1_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(imax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>mRNA2_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(imax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>mRNA3_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(imax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>R1_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(imax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>R2_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(imax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>R3_t <span class="ot">&lt;-</span> <span class="fu">numeric</span>(imax <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>time_t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, tf, <span class="at">by =</span> dt) <span class="co"># Vector de tiempo exacto</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Almacenamos las concentraciones en vectores, por un lado los ARNm y por otro las proteínas. El vector “<u>time_t</u>” contiene los 10001 instantes temporales correspondientes.</p>
+<p><strong>Condiciones iniciales (t=o, índice 1)</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mRNA1 <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>mRNA2 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>mRNA3 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>R1 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>R2 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>R3 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>mRNA1_t[<span class="dv">1</span>] <span class="ot">&lt;-</span> mRNA1</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>mRNA2_t[<span class="dv">1</span>] <span class="ot">&lt;-</span> mRNA2</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>mRNA3_t[<span class="dv">1</span>] <span class="ot">&lt;-</span> mRNA3</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>R1_t[<span class="dv">1</span>] <span class="ot">&lt;-</span> R1</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>R2_t[<span class="dv">1</span>] <span class="ot">&lt;-</span> R2</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>R3_t[<span class="dv">1</span>] <span class="ot">&lt;-</span> R3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><u><strong>“mRNA1 &lt;- 1 // mRNA2 &lt;- 0 // mRNA3 &lt;- 0</strong></u></p>
+<p><u><strong>R1 &lt;- 0 // R2 &lt;- 0 // R3 &lt;- 0”</strong></u></p>
+<p>En este bloque establecemos las concentraciones iniciales, donde solo existe inicialmente ARNm 1, no hay proteínas represoras, por lo que ninguno de los tres genes está siendo reprimido por las proteínas del circuito en el instante inicial.</p>
+<p><u><strong>“mRNA1_t[1] &lt;- mRNA1 // mRNA2_t[1] &lt;- mRNA2 // mRNA3_t[1] &lt;- mRNA3</strong></u></p>
+<p><u><strong>R1_t[1] &lt;- R1 // R2_t[1] &lt;- R2 // R3_t[1] &lt;- R3”</strong></u></p>
+<p>Guardamos las condiciones iniciales, igual que antes.</p>
+<p><strong>Bucle numérico (Método Euler).</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span>(imax <span class="sc">+</span> <span class="dv">1</span>)) {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># --- Velocidades de cambio (Ecuaciones Diferenciales) ---</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Represor 1 (reprimido por R3)</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  vRNA1 <span class="ot">&lt;-</span> k1b_1 <span class="sc">+</span> k1_1 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (R3 <span class="sc">/</span> K1)<span class="sc">^</span>n)) <span class="sc">-</span> k2_1 <span class="sc">*</span> mRNA1</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  vR1   <span class="ot">&lt;-</span> k3_1 <span class="sc">*</span> mRNA1 <span class="sc">-</span> k4_1 <span class="sc">*</span> R1</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Represor 2 (reprimido por R1)</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Represor 3 (reprimido por R2)</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># --- Método de Euler ---</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  mRNA1 <span class="ot">&lt;-</span> mRNA1 <span class="sc">+</span> vRNA1 <span class="sc">*</span> dt</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  R1    <span class="ot">&lt;-</span> R1 <span class="sc">+</span> vR1 <span class="sc">*</span> dt</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  mRNA2 <span class="ot">&lt;-</span> mRNA2 <span class="sc">+</span> vRNA2 <span class="sc">*</span> dt</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  R2    <span class="ot">&lt;-</span> R2 <span class="sc">+</span> vR2 <span class="sc">*</span> dt</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  mRNA3 <span class="ot">&lt;-</span> mRNA3 <span class="sc">+</span> vRNA3 <span class="sc">*</span> dt</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>  R3    <span class="ot">&lt;-</span> R3 <span class="sc">+</span> vR3 <span class="sc">*</span> dt</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># --- Almacenar en los vectores ---</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>  mRNA1_t[i] <span class="ot">&lt;-</span> mRNA1</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>  mRNA2_t[i] <span class="ot">&lt;-</span> mRNA2</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>  mRNA3_t[i] <span class="ot">&lt;-</span> mRNA3</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>  R1_t[i] <span class="ot">&lt;-</span> R1</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>  R2_t[i] <span class="ot">&lt;-</span> R2</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>  R3_t[i] <span class="ot">&lt;-</span> R3</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Igual que antes se calculan las velocidas de cambio de las 6 variables y se actualizan sus concentraciones, para ello, creamos un bucle <em>for</em>.</p>
+<p><u>Calcular las velocidades del represor 1.</u></p>
+<p>“<u><strong>vRNA1 &lt;- k1b_1 + k1_1 * (1 / (1 + (R3 / K1)^n)) - k2_1 * mRNA1</strong></u></p>
+<p><u><strong>vR1 &lt;- k3_1 * mRNA1 - k4_1 * R1</strong></u>”</p>
+<ul>
+<li><p>“<u>vRNA1 &lt;- k1b_1 + k1_1 * (1 / (1 + (R3 / K1)^n)) - k2_1 * mRNA1</u>” lo que hace es calcular:</p>
+<p><img src="images/clipboard-1482601497.png" class="img-fluid"></p></li>
+<li><p>“<u>vR1 &lt;- k3_1 * mRNA1 - k4_1 * R1</u>”: <img src="images/clipboard-3224639961.png" class="img-fluid"></p></li>
+</ul>
+<p><u><strong>CÓDIGO ORIGINAL INCOMPLETO</strong></u>: hay que completar #Represor 2 y #Represor 3:</p>
+<p>Para represor 2:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>vRNA2 <span class="ot">&lt;-</span> k1b_2 <span class="sc">+</span> k1_2 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (R1 <span class="sc">/</span> K2)<span class="sc">^</span>n)) <span class="sc">-</span> k2_2 <span class="sc">*</span> mRNA2</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>vR2 <span class="ot">&lt;-</span> k3_2 <span class="sc">*</span> mRNA2 <span class="sc">-</span> k4_2 <span class="sc">*</span> R2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Para represor 3:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>vRNA2 <span class="ot">&lt;-</span> k1b_2 <span class="sc">+</span> k1_2 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (R1 <span class="sc">/</span> K2)<span class="sc">^</span>n)) <span class="sc">-</span> k2_2 <span class="sc">*</span> mRNA2</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>vR2 <span class="ot">&lt;-</span> k3_2 <span class="sc">*</span> mRNA2 <span class="sc">-</span> k4_2 <span class="sc">*</span> R2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><u>Actualizamos las concentraciones mediante Euler:</u></p>
+<p><u><strong>“mRNA1 &lt;- mRNA1 + vRNA1 * dt R1 &lt;- R1 + vR1 * dt</strong></u></p>
+<p><u><strong>mRNA2 &lt;- mRNA2 + vRNA2 * dt R2 &lt;- R2 + vR2 * dt</strong></u></p>
+<p><u><strong>mRNA3 &lt;- mRNA3 + vRNA3 * dt R3 &lt;- R3 + vR3 * dt”</strong></u></p>
+<p><strong>Gráficas.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>simulacion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">time =</span> time_t,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">mRNA1 =</span> mRNA1_t, <span class="at">mRNA2 =</span> mRNA2_t, <span class="at">mRNA3 =</span> mRNA3_t,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">R1 =</span> R1_t, <span class="at">R2 =</span> R2_t, <span class="at">R3 =</span> R3_t</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Evolución temporal de los ARNm</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(simulacion, <span class="fu">aes</span>(<span class="at">x =</span> time)) <span class="sc">+</span> </span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> mRNA1, <span class="at">colour =</span> <span class="st">"mRNA1"</span>)) <span class="sc">+</span> </span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> mRNA2, <span class="at">colour =</span> <span class="st">"mRNA2"</span>)) <span class="sc">+</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> mRNA3, <span class="at">colour =</span> <span class="st">"mRNA3"</span>)) <span class="sc">+</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo (s)"</span>, <span class="at">y =</span> <span class="st">"Concentración (nM)"</span>, <span class="at">title =</span> <span class="st">"Niveles de mRNA"</span>, <span class="at">colour =</span> <span class="st">"Especie"</span>) <span class="sc">+</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Evolución temporal de las Proteínas (Represores)</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(simulacion, <span class="fu">aes</span>(<span class="at">x =</span> time)) <span class="sc">+</span> </span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> R1, <span class="at">colour =</span> <span class="st">"R1"</span>)) <span class="sc">+</span> </span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> R2, <span class="at">colour =</span> <span class="st">"R2"</span>)) <span class="sc">+</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> R3, <span class="at">colour =</span> <span class="st">"R3"</span>)) <span class="sc">+</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tiempo (s)"</span>, <span class="at">y =</span> <span class="st">"Concentración (nM)"</span>, <span class="at">title =</span> <span class="st">"Niveles de Proteínas Represoras"</span>, <span class="at">colour =</span> <span class="st">"Proteína"</span>) <span class="sc">+</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Espacio de fases (R1 vs R2) - Muestra el ciclo límite oscilatorio</span></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(simulacion, <span class="fu">aes</span>(<span class="at">x =</span> R1, <span class="at">y =</span> R2)) <span class="sc">+</span></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_path</span>(<span class="at">color =</span> <span class="st">"purple"</span>, <span class="at">size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Represor 1 (nM)"</span>, <span class="at">y =</span> <span class="st">"Represor 2 (nM)"</span>, <span class="at">title =</span> <span class="st">"Espacio de Fases: R1 vs R2"</span>) <span class="sc">+</span></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Gráfico 3D interactivo</span></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Instalar si no lo tienes: install.packages("plotly")</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"plotly"</span>)</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Gráfico 3D interactivo</span></span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ly</span>(simulacion, </span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="sc">~</span>R1, </span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="sc">~</span>R2, </span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>        <span class="at">z =</span> <span class="sc">~</span>R3, </span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>        <span class="at">type =</span> <span class="st">'scatter3d'</span>, </span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>        <span class="at">mode =</span> <span class="st">'lines'</span>,</span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>        <span class="at">line =</span> <span class="fu">list</span>(<span class="at">width =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="sc">~</span>time, <span class="at">colorscale =</span> <span class="st">'Viridis'</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Espacio de Fases 3D: Repressilator (R1 vs R2 vs R3)"</span>,</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">scene =</span> <span class="fu">list</span>(</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>      <span class="at">xaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">'R1 (nM)'</span>),</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>      <span class="at">yaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">'R2 (nM)'</span>),</span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>      <span class="at">zaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">'R3 (nM)'</span>)</span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><img src="images/clipboard-2782787308.png" class="img-fluid" width="304"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/clipboard-982676139.png" class="img-fluid figure-img" width="275"></p>
+<figcaption><img src="images/clipboard-2249601923.png" class="img-fluid figure-img" width="320"><img src="images/clipboard-1934315987.png" class="img-fluid figure-img" width="433"></figcaption>
+</figure>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -289,7 +937,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/luciaquintana-a11y\.github\.io\/apuntes_practicas_BMS\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
